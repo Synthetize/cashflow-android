@@ -31,7 +31,11 @@ jobs:
             echo "::warning::No signing secrets: building an unsigned APK only to check that it compiles. Add CASHFLOW_KEYSTORE_BASE64 and CASHFLOW_KEYSTORE_PASSWORD (Settings > Secrets and variables > Actions)."
             echo "signed=false" >> "$GITHUB_OUTPUT"
           else
-            echo "$KS" | base64 -d > "$RUNNER_TEMP/release.jks"
+            # tolerate spaces, line breaks and quotes picked up when copying the value on Windows
+            if ! printf '%s' "$KS" | tr -d ' \r\n\t"' | base64 -d > "$RUNNER_TEMP/release.jks"; then
+              echo "::error::CASHFLOW_KEYSTORE_BASE64 is not valid base64 (length ${#KS}, expected 3472). Paste the whole content of CASHFLOW_KEYSTORE_BASE64.txt again."
+              exit 1
+            fi
             echo "signed=true" >> "$GITHUB_OUTPUT"
           fi
 
