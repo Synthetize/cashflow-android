@@ -52,20 +52,22 @@ jobs:
           ./gradlew --no-daemon testReleaseUnitTest assembleRelease
           mkdir -p out
           cp app/build/outputs/apk/release/app-release*.apk out/Cashflow-0.1.${{ github.run_number }}.apk
+          # same APK under a fixed name: the web app links releases/latest/download/Cashflow.apk
+          cp out/Cashflow-0.1.${{ github.run_number }}.apk out/Cashflow.apk
 
       - uses: actions/upload-artifact@v4
         if: steps.sign.outputs.signed == 'true'
         with:
           name: Cashflow-0.1.${{ github.run_number }}
-          path: out/*.apk
+          path: out/Cashflow-0.1.*.apk
 
-      # GitHub Release with the APK, which the in-app updater will read.
-      # Builds from other branches are marked as pre-release (test versions).
+      # GitHub Release with the APK, read by the in-app updater and linked by the web app (latest).
+      # Only from the default branch; other branches keep the build as an artifact.
       - name: Publish release
-        if: steps.sign.outputs.signed == 'true'
+        if: steps.sign.outputs.signed == 'true' && github.ref_name == github.event.repository.default_branch
         uses: softprops/action-gh-release@v2
         with:
-          prerelease: ${{ github.ref != 'refs/heads/main' }}
+          make_latest: true
           target_commitish: ${{ github.sha }}
           tag_name: v0.1.${{ github.run_number }}
           name: Cashflow 0.1.${{ github.run_number }}
