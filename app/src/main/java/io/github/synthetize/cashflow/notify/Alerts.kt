@@ -41,10 +41,9 @@ object Alerts {
     fun show(c: Context, q: QueuedExpense) {
         channel(c)
         val nid = notificationId(q.id)
-        val open = Intent(c, MainActivity::class.java).apply {
+        val open = MainActivity.open(c).apply {
             putExtra(EXTRA_OPEN, q.id)
             putExtra(EXTRA_NOTIFICATION, nid)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         val confirm = PendingIntent.getActivity(c, nid, open, flags)

@@ -80,7 +80,16 @@
             android:name=".SetupActivity"
             android:exported="true"
             android:label="@string/setup_title"
-            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+            android:launchMode="singleTop"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar">
+            <!-- from the web app's Settings (inside this app): cashflow-app://setup, cashflow-app://update -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="cashflow-app" />
+            </intent-filter>
+        </activity>
 
         <!-- reads the bank notifications (the user turns it on in Settings) -->
         <service

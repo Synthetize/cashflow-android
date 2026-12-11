@@ -105,18 +105,12 @@ class SetupActivity : Activity() {
         col.addView(text(getString(R.string.setup_later_hint), 13f, top = 12).apply {
             setTextColor(0xFF64748B.toInt()); gravity = Gravity.CENTER_HORIZONTAL
         })
-        col.addView(button(getString(R.string.setup_check_updates), primary = false) {
-            Updater.checkInBackground(this, force = true) { r ->
-                runOnUiThread {
-                    if (r != null) startActivity(UpdateActivity.intent(this, r))
-                    else Toast.makeText(this, getString(R.string.setup_up_to_date, BuildConfig.VERSION_NAME), Toast.LENGTH_SHORT).show()
-                }
-            }
-        }.apply { (layoutParams as LinearLayout.LayoutParams).topMargin = dp(28) })
+        col.addView(button(getString(R.string.setup_check_updates), primary = false) { checkUpdates() }.apply { (layoutParams as LinearLayout.LayoutParams).topMargin = dp(28) })
         col.addView(text(getString(R.string.setup_version, BuildConfig.VERSION_NAME), 12f).apply {
             setTextColor(0xFF94A3B8.toInt()); gravity = Gravity.CENTER_HORIZONTAL
         })
         setContentView(ScrollView(this).apply { addView(col) })
+        if (intent?.data?.host == "update") checkUpdates()
     }
 
     override fun onResume() {
@@ -159,9 +153,27 @@ class SetupActivity : Activity() {
         onResume()
     }
 
+    /** opened from the web app (cashflow-app://…): going back returns to it, no new launch */
+    private val fromWebApp get() = intent?.data?.scheme == "cashflow-app"
+
     private fun leave() {
         getSharedPreferences(PREFS, MODE_PRIVATE).edit().putBoolean(SKIPPED, true).apply()
-        startActivity(Intent(this, MainActivity::class.java))
+        if (!fromWebApp) startActivity(MainActivity.open(this))
         finish()
+    }
+
+    private fun checkUpdates() {
+        Updater.checkInBackground(this, force = true) { r ->
+            runOnUiThread {
+                if (r != null) startActivity(UpdateActivity.intent(this, r))
+                else Toast.makeText(this, getString(R.string.setup_up_to_date, BuildConfig.VERSION_NAME), Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.data?.host == "update") checkUpdates()
     }
 }
