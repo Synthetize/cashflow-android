@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="setup"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_setup"
+        android:shortcutShortLabel="@string/shortcut_setup">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.github.synthetize.cashflow"
+            android:targetClass="io.github.synthetize.cashflow.SetupActivity" />
+    </shortcut>
+</shortcuts>

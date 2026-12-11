@@ -1,4 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Cashflow</string>
+
+    <string name="channel_found">Spese trovate</string>
+    <string name="channel_found_desc">Pagamenti letti dalle notifiche della banca, da confermare</string>
+    <string name="found_title">Spesa trovata (%1$s)</string>
+    <string name="found_hint">Tocca per controllarla e salvarla. Con \"Più tardi\" la trovi in Da confermare.</string>
+    <string name="action_confirm">Conferma</string>
+    <string name="action_later">Più tardi</string>
+
+    <string name="shortcut_setup">Spese automatiche</string>
+    <string name="setup_title">Spese automatiche</string>
+    <string name="setup_intro">Cashflow può leggere le notifiche della tua banca (BNL, Revolut, Trade Republic, PayPal, Google Wallet e le altre) e proporti la spesa già compilata. Niente viene salvato senza la tua conferma, e le notifiche restano sul telefono.</string>
+    <string name="setup_step_access">1. Accesso alle notifiche</string>
+    <string name="setup_step_access_desc">Nella pagina che si apre, attiva Cashflow.</string>
+    <string name="setup_open_access">Attiva l\'accesso alle notifiche</string>
+    <string name="setup_change_access">Apri le impostazioni</string>
+    <string name="setup_restricted">Se l\'interruttore è grigio o dice \"impostazione con restrizioni\": apri Info app, tocca ⋮ in alto a destra, scegli \"Consenti impostazioni con restrizioni\" e riprova.</string>
+    <string name="setup_open_app_info">Apri Info app</string>
+    <string name="setup_step_notify">2. Notifiche di Cashflow</string>
+    <string name="setup_step_notify_desc">Per avvisarti quando trova una spesa, con i tasti Conferma e Più tardi.</string>
+    <string name="setup_allow_notify">Consenti le notifiche</string>
+    <string name="setup_battery">Se dopo un po\' le spese smettono di arrivare, togli Cashflow dall\'ottimizzazione della batteria.</string>
+    <string name="setup_open_battery">Ottimizzazione batteria</string>
+    <string name="setup_done">✓ Attivo</string>
+    <string name="setup_todo">Da attivare</string>
+    <string name="setup_open_app">Apri Cashflow</string>
+    <string name="setup_not_now">Non ora</string>
+    <string name="setup_later_hint">Puoi tornare qui tenendo premuta l\'icona di Cashflow → Spese automatiche.</string>
 </resources>
