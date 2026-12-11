@@ -59,11 +59,14 @@ jobs:
           name: Cashflow-0.1.${{ github.run_number }}
           path: out/*.apk
 
-      # main only: publish a GitHub Release, which the in-app updater will read
+      # GitHub Release with the APK, which the in-app updater will read.
+      # Builds from other branches are marked as pre-release (test versions).
       - name: Publish release
-        if: github.ref == 'refs/heads/main' && steps.sign.outputs.signed == 'true'
+        if: steps.sign.outputs.signed == 'true'
         uses: softprops/action-gh-release@v2
         with:
+          prerelease: ${{ github.ref != 'refs/heads/main' }}
+          target_commitish: ${{ github.sha }}
           tag_name: v0.1.${{ github.run_number }}
           name: Cashflow 0.1.${{ github.run_number }}
           files: out/*.apk

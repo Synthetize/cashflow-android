@@ -9,7 +9,7 @@ automatico dell'APK.
 ## Build
 
 GitHub Actions compila e firma l'APK a ogni push (`.github/workflows/build.yml`). Sul branch `main` pubblica anche
-una Release con l'APK.
+una Release con l'APK; dagli altri branch una pre-release di prova.
 
 Secret richiesti nel repository (Settings > Secrets and variables > Actions):
 
