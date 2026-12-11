@@ -78,8 +78,9 @@
         <!-- notification access setup (first start, and long-press on the icon) -->
         <activity
             android:name=".SetupActivity"
+            android:excludeFromRecents="true"
             android:exported="true"
-            android:label="@string/setup_title"
+            android:label="@string/app_name"
             android:launchMode="singleTop"
             android:theme="@android:style/Theme.Material.Light.NoActionBar">
             <!-- from the web app's Settings (inside this app): cashflow-app://setup, cashflow-app://update -->
@@ -104,8 +105,9 @@
 
         <activity
             android:name=".update.UpdateActivity"
+            android:excludeFromRecents="true"
             android:exported="false"
-            android:label="@string/update_available"
+            android:label="@string/app_name"
             android:theme="@android:style/Theme.Material.Light.NoActionBar" />
 
         <receiver
