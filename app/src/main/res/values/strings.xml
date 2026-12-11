@@ -28,4 +28,21 @@
     <string name="setup_open_app">Apri Cashflow</string>
     <string name="setup_not_now">Non ora</string>
     <string name="setup_later_hint">Puoi tornare qui tenendo premuta l\'icona di Cashflow → Spese automatiche.</string>
+
+    <string name="channel_updates">Aggiornamenti</string>
+    <string name="update_available">Aggiornamento disponibile</string>
+    <string name="update_available_text">%1$s: tocca Aggiorna per installarla</string>
+    <string name="update_now">Aggiorna</string>
+    <string name="update_title">Aggiorna a %1$s</string>
+    <string name="update_allow_install">Per installare gli aggiornamenti, consenti a Cashflow di installare app (lo chiede Android solo la prima volta).</string>
+    <string name="update_open_settings">Consenti</string>
+    <string name="update_downloading">Scarico la nuova versione…</string>
+    <string name="update_ready">Scaricata. Conferma l\'installazione nella finestra di Android.</string>
+    <string name="update_install">Installa</string>
+    <string name="update_failed">Download non riuscito. Controlla la connessione.</string>
+    <string name="update_retry">Riprova</string>
+    <string name="update_later">Più tardi</string>
+    <string name="setup_check_updates">Controlla aggiornamenti</string>
+    <string name="setup_up_to_date">Hai già l\'ultima versione (%1$s)</string>
+    <string name="setup_version">Versione %1$s</string>
 </resources>

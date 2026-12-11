@@ -4,6 +4,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Android 13+: the app's own "Spesa trovata" alerts -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- self-update: hands the downloaded APK to Android's installer -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!-- Android 11+: lets the app see which browsers support Trusted Web Activities -->
     <queries>
@@ -90,6 +92,12 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+
+        <activity
+            android:name=".update.UpdateActivity"
+            android:exported="false"
+            android:label="@string/update_available"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
 
         <receiver
             android:name=".notify.LaterReceiver"

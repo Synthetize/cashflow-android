@@ -19,7 +19,10 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.core.app.NotificationManagerCompat
+import android.widget.Toast
 import io.github.synthetize.cashflow.notify.PaymentListenerService
+import io.github.synthetize.cashflow.update.UpdateActivity
+import io.github.synthetize.cashflow.update.Updater
 
 /**
  * Turns on "spese automatiche": notification access (to read the bank's notifications) and, on Android 13+,
@@ -101,6 +104,17 @@ class SetupActivity : Activity() {
         col.addView(button(getString(R.string.setup_not_now), primary = false) { leave() })
         col.addView(text(getString(R.string.setup_later_hint), 13f, top = 12).apply {
             setTextColor(0xFF64748B.toInt()); gravity = Gravity.CENTER_HORIZONTAL
+        })
+        col.addView(button(getString(R.string.setup_check_updates), primary = false) {
+            Updater.checkInBackground(this, force = true) { r ->
+                runOnUiThread {
+                    if (r != null) startActivity(UpdateActivity.intent(this, r))
+                    else Toast.makeText(this, getString(R.string.setup_up_to_date, BuildConfig.VERSION_NAME), Toast.LENGTH_SHORT).show()
+                }
+            }
+        }.apply { (layoutParams as LinearLayout.LayoutParams).topMargin = dp(28) })
+        col.addView(text(getString(R.string.setup_version, BuildConfig.VERSION_NAME), 12f).apply {
+            setTextColor(0xFF94A3B8.toInt()); gravity = Gravity.CENTER_HORIZONTAL
         })
         setContentView(ScrollView(this).apply { addView(col) })
     }
