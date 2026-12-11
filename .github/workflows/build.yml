@@ -1,0 +1,65 @@
+name: Build APK
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Check signing secrets
+        id: sign
+        env:
+          KS: ${{ secrets.CASHFLOW_KEYSTORE_BASE64 }}
+          PW: ${{ secrets.CASHFLOW_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS" ] || [ -z "$PW" ]; then
+            echo "::warning::No signing secrets: building an unsigned APK only to check that it compiles. Add CASHFLOW_KEYSTORE_BASE64 and CASHFLOW_KEYSTORE_PASSWORD (Settings > Secrets and variables > Actions)."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build signed release APK
+        env:
+          CASHFLOW_KEYSTORE_PATH: ${{ steps.sign.outputs.signed == 'true' && format('{0}/release.jks', runner.temp) || '' }}
+          CASHFLOW_KEYSTORE_PASSWORD: ${{ secrets.CASHFLOW_KEYSTORE_PASSWORD }}
+          CASHFLOW_KEY_PASSWORD: ${{ secrets.CASHFLOW_KEYSTORE_PASSWORD }}
+          CASHFLOW_KEY_ALIAS: cashflow
+          CASHFLOW_VERSION_CODE: ${{ github.run_number }}
+          CASHFLOW_VERSION_NAME: 0.1.${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          mkdir -p out
+          cp app/build/outputs/apk/release/app-release*.apk out/Cashflow-0.1.${{ github.run_number }}.apk
+
+      - uses: actions/upload-artifact@v4
+        if: steps.sign.outputs.signed == 'true'
+        with:
+          name: Cashflow-0.1.${{ github.run_number }}
+          path: out/*.apk
+
+      # main only: publish a GitHub Release, which the in-app updater will read
+      - name: Publish release
+        if: github.ref == 'refs/heads/main' && steps.sign.outputs.signed == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.${{ github.run_number }}
+          name: Cashflow 0.1.${{ github.run_number }}
+          files: out/*.apk
