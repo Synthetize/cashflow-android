@@ -1,6 +1,6 @@
 # Cashflow per Android
 
-APK che apre la web app [Cashflow](https://expense-manager-v2-two.vercel.app/) a schermo intero dentro Chrome
+APK che apre la web app [Cashflow](https://webapp-cashflow.vercel.app/) a schermo intero dentro Chrome
 (Trusted Web Activity): login Google, sincronizzazione su Drive e aggiornamenti della web app restano identici.
 
 Le prossime fasi aggiungono la lettura delle notifiche della banca (spese da confermare) e l'aggiornamento

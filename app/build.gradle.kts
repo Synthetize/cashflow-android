@@ -4,7 +4,7 @@ plugins {
 }
 
 // The web app the APK opens. Change it here only (the manifest and the Digital Asset Links read it from here).
-val webHost = "expense-manager-v2-two.vercel.app"
+val webHost = "webapp-cashflow.vercel.app"
 val launchUrl = "https://$webHost/"
 
 // Release signing comes from environment variables (GitHub Actions secrets) so the key never sits in the repository.
