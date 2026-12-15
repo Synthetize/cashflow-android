@@ -49,6 +49,12 @@ class NotificationParserTest {
         assertEquals("Lidl", e.merchant)
         val de = p("de.traderepublic.app", "Kartenzahlung", "23,10 € bei REWE bezahlt")!!
         assertEquals("Rewe", de.merchant)
+        // real sample (Honor, December 2026)
+        val real = p("de.traderepublic.app", "Amazon", "Spesi 36,99 € presso Amazon.")!!
+        assertEquals(3699L, real.amountCents)
+        assertEquals("Amazon", real.merchant)
+        // same text from an app that isn't in the known list
+        assertEquals(3699L, p("com.example.bank", "Amazon", "Spesi 36,99 € presso Amazon.")!!.amountCents)
     }
 
     @Test fun paypalStyle() {

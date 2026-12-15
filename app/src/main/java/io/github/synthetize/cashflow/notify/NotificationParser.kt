@@ -49,7 +49,7 @@ object NotificationParser {
 
     /** a payment made by the user */
     private val outgoing = Regex(
-        """pagat|pagament|addebit|acquist|\bspes[oa]\b|transazion|operazione con carta|prelev|hai inviato|inviato a|""" +
+        """pagat|pagament|addebit|acquist|\bspes[oaie]\b|transazion|operazione con carta|prelev|hai inviato|inviato a|""" +
             """\bpaid\b|payment|purchase|\bspent\b|charged|card transaction|you sent|sent to|withdraw|""" +
             """bezahlt|zahlung|kartenzahlung|abgebucht|ausgegeben|gesendet|""" +
             """\bcon (?:la )?carta\b|\bwith (?:your )?card\b""",
