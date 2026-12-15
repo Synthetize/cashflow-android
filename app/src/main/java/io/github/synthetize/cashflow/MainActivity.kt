@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.util.Base64
 import com.google.androidbrowserhelper.trusted.LauncherActivity
 import io.github.synthetize.cashflow.notify.Alerts
+import io.github.synthetize.cashflow.notify.PaymentListenerService
 import io.github.synthetize.cashflow.notify.PendingStore
 import io.github.synthetize.cashflow.update.Updater
 import org.json.JSONArray
@@ -36,6 +37,7 @@ class MainActivity : LauncherActivity() {
         intent?.getIntExtra(Alerts.EXTRA_NOTIFICATION, 0)?.takeIf { it != 0 }?.let { Alerts.cancel(this, it) }
         super.onCreate(savedInstanceState)
         Updater.checkInBackground(this)
+        if (SetupActivity.listenerEnabled(this)) PaymentListenerService.rebind(this)
         if (!shouldLaunchImmediately()) {
             startActivity(Intent(this, SetupActivity::class.java))
             finish()

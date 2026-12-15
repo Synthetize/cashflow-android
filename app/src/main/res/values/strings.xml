@@ -22,6 +22,8 @@
     <string name="setup_step_notify_desc">Per avvisarti quando trova una spesa, con i tasti Conferma e Più tardi.</string>
     <string name="setup_allow_notify">Consenti le notifiche</string>
     <string name="setup_battery">Se dopo un po\' le spese smettono di arrivare, togli Cashflow dall\'ottimizzazione della batteria.</string>
+    <string name="setup_autostart">Su Honor e Huawei attiva anche l\'avvio automatico: in \"Avvio app\" scegli Cashflow, poi \"Gestisci manualmente\" e accendi tutte e tre le opzioni.</string>
+    <string name="setup_open_autostart">Avvio automatico</string>
     <string name="setup_open_battery">Ottimizzazione batteria</string>
     <string name="setup_done">✓ Attivo</string>
     <string name="setup_todo">Da attivare</string>

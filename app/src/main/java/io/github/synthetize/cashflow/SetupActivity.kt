@@ -99,6 +99,11 @@ class SetupActivity : Activity() {
             runCatching { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
         })
 
+        if (isHonorOrHuawei()) {
+            col.addView(text(getString(R.string.setup_autostart), 13f, top = 16).apply { setTextColor(0xFF64748B.toInt()) })
+            col.addView(button(getString(R.string.setup_open_autostart), primary = false) { openAutostart() })
+        }
+
         col.addView(View(this).apply { layoutParams = LinearLayout.LayoutParams(-1, dp(24)) })
         col.addView(button(getString(R.string.setup_open_app)) { leave() })
         col.addView(button(getString(R.string.setup_not_now), primary = false) { leave() })
@@ -116,6 +121,7 @@ class SetupActivity : Activity() {
     override fun onResume() {
         super.onResume()
         val access = listenerEnabled(this)
+        if (access) PaymentListenerService.rebind(this)
         accessStatus.text = getString(if (access) R.string.setup_done else R.string.setup_todo)
         accessStatus.setTextColor(if (access) 0xFF059669.toInt() else 0xFFDC2626.toInt())
         accessButton.text = getString(if (access) R.string.setup_change_access else R.string.setup_open_access)
@@ -123,6 +129,22 @@ class SetupActivity : Activity() {
         notifyStatus.text = getString(if (notify) R.string.setup_done else R.string.setup_todo)
         notifyStatus.setTextColor(if (notify) 0xFF059669.toInt() else 0xFFDC2626.toInt())
         notifyButton.visibility = if (notify) View.GONE else View.VISIBLE
+    }
+
+    private fun isHonorOrHuawei() = Build.MANUFACTURER.lowercase().let { it.contains("honor") || it.contains("huawei") }
+
+    /** Honor / Huawei "App launch" list (names change between versions): the app's info page as a fallback */
+    private fun openAutostart() {
+        val targets = listOf(
+            "com.hihonor.systemmanager" to "com.hihonor.systemmanager.startupmgr.ui.StartupNormalAppListActivity",
+            "com.huawei.systemmanager" to "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity",
+            "com.huawei.systemmanager" to "com.huawei.systemmanager.appcontrol.activity.StartupAppControlActivity",
+        )
+        for ((pkg, cls) in targets) {
+            val ok = runCatching { startActivity(Intent().setClassName(pkg, cls).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+            if (ok) return
+        }
+        runCatching { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))) }
     }
 
     private fun openListenerSettings() {

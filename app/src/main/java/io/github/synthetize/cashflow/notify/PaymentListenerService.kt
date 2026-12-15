@@ -22,6 +22,25 @@ class PaymentListenerService : NotificationListenerService() {
         }
     }
 
+    /**
+     * Connected (after granting access, a reboot, or the system restarting the service): the payment notifications
+     * still open in the tray are read too, e.g. the ones that arrived while the service was stopped.
+     */
+    override fun onListenerConnected() {
+        val now = System.currentTimeMillis()
+        val open = try {
+            activeNotifications ?: return
+        } catch (e: Exception) {
+            return
+        }
+        open.filter { now - it.postTime < SCAN_MAX_AGE }.sortedBy { it.postTime }.forEach {
+            try {
+                handle(it)
+            } catch (e: Exception) {
+            }
+        }
+    }
+
     private fun handle(sbn: StatusBarNotification) {
         val pkg = sbn.packageName
         if (pkg == packageName) return
@@ -42,11 +61,23 @@ class PaymentListenerService : NotificationListenerService() {
         }
 
         val parsed = NotificationParser.parse(pkg, title, text) ?: return
+        // read before (also by an earlier run of the service): never twice
+        if (!SeenStore.firstTime(this, SeenStore.key(pkg, sbn.postTime, title, text))) return
         val known = KnownApps.apps[pkg]
         val label = known?.label ?: appLabel(pkg)
         val full = listOfNotNull(title, text).joinToString(" · ")
         val q = PendingStore.add(this, parsed, label, pkg, known?.wallet == true, full, sbn.postTime.takeIf { it > 0 } ?: now) ?: return
         Alerts.show(this, q)
+    }
+
+    companion object {
+        /** asks Android to connect the service again: some phones (Honor, Xiaomi…) stop it and don't restart it */
+        fun rebind(c: android.content.Context) {
+            runCatching { requestRebind(android.content.ComponentName(c, PaymentListenerService::class.java)) }
+        }
+
+        /** open notifications older than this are not turned into expenses any more */
+        private const val SCAN_MAX_AGE = 3L * 24 * 60 * 60 * 1000
     }
 
     private fun appLabel(pkg: String): String = try {
