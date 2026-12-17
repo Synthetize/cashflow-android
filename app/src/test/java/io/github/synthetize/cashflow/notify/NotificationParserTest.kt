@@ -43,6 +43,19 @@ class NotificationParserTest {
         assertEquals("Esselunga", it.merchant)
     }
 
+    @Test fun revolutItalianSample() {
+        // real sample (Honor, December 2026): shop in the title, balance on the second line
+        val e = p("com.revolut.revolut", "Amazon", "🛍 Hai speso 34,99 €\nSaldo di EUR: 657,59 €")!!
+        assertEquals(3499L, e.amountCents)
+        assertEquals("Amazon", e.merchant)
+        // Android's Italian number format puts a no-break space (or a narrow one) before the €
+        for (sp in listOf("\u00A0", "\u202F")) {
+            val nb = p("com.revolut.revolut", "Amazon", "🛍 Hai speso 34,99${sp}€\nSaldo di EUR: 657,59${sp}€")
+            assertEquals(3499L, nb?.amountCents)
+        }
+        assertEquals(123456L, p("com.revolut.revolut", "Amazon", "Hai speso 1\u202F234,56\u00A0€")?.amountCents)
+    }
+
     @Test fun tradeRepublicStyle() {
         val e = p("de.traderepublic.app", "Lidl", "Hai speso 23,10 € con la tua carta")!!
         assertEquals(2310L, e.amountCents)

@@ -85,8 +85,8 @@ object NotificationParser {
     fun parse(packageName: String, title: String?, text: String?): ParsedExpense? {
         if (packageName in KnownApps.ignored) return null
         val known = KnownApps.apps[packageName]
-        val t = title?.trim().orEmpty()
-        val body = text?.trim().orEmpty()
+        val t = spaces(title).trim()
+        val body = spaces(text).trim()
         val all = "$t\n$body"
         if (notExpense.containsMatchIn(all)) return null
         val amount = findAmount(body) ?: findAmount(t) ?: return null
@@ -95,6 +95,9 @@ object NotificationParser {
         if (known?.wallet != true && !outgoing.containsMatchIn(all)) return null
         return ParsedExpense(amount, findMerchant(t, body, known), last4Re.find(all)?.groupValues?.get(1))
     }
+
+    /** no-break and narrow spaces (Android's Italian/French number format: "34,99 €") count as spaces */
+    private fun spaces(s: String?) = s.orEmpty().replace(Regex("""[\u00A0\u2007\u202F]"""), " ")
 
     fun findAmount(s: String): Long? {
         val m = amountBefore.find(s) ?: amountAfter.find(s) ?: return null
